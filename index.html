@@ -101,9 +101,9 @@
     }
 
     .choice-btn.selected {
-        background: #1f4e79;
+        background: #2e7d32;
         color: white;
-        border-color: #1f4e79;
+        border-color: #2e7d32;
     }
 
     .choice-btn.correct {
@@ -139,6 +139,19 @@
         border-radius: 8px;
         padding: 12px 15px;
         margin-top: 10px;
+    }
+
+    .answer-explanation {
+        margin-top: 10px;
+        padding: 10px 12px;
+        background: #edf7ee;
+        border-left: 4px solid #2e7d32;
+        border-radius: 6px;
+        font-size: 15px;
+    }
+
+    .answer-explanation.hidden {
+        display: none;
     }
 </style>
 </head>
@@ -194,6 +207,9 @@
                 <button class="choice-btn" type="button" data-question="1" onclick="selectOption(this, 1)">A ton</button>
                 <button class="choice-btn" type="button" data-question="1" onclick="selectOption(this, 1)">A quart</button>
             </div>
+            <div id="explanation-1" class="answer-explanation hidden">
+                <strong>Answer:</strong> A ton. Washington uses this joke to highlight how American measurements can sound odd compared with other systems.
+            </div>
         </li>
         <br>
 
@@ -203,6 +219,9 @@
                 <button class="choice-btn" type="button" data-question="2" onclick="selectOption(this, 2)">Milk, paint and water</button>
                 <button class="choice-btn" type="button" data-question="2" onclick="selectOption(this, 2)">Tea, coffee and juice</button>
                 <button class="choice-btn" type="button" data-question="2" onclick="selectOption(this, 2)">Soda, wine and alcohol</button>
+            </div>
+            <div id="explanation-2" class="answer-explanation hidden">
+                <strong>Answer:</strong> Soda, wine and alcohol. The sketch jokes that only some drinks use metric units, while everyday things like milk and paint still use gallons and quarts.
             </div>
         </li>
         <br>
@@ -214,6 +233,9 @@
                 <button class="choice-btn" type="button" data-question="3" onclick="selectOption(this, 3)">10</button>
                 <button class="choice-btn" type="button" data-question="3" onclick="selectOption(this, 3)">12</button>
             </div>
+            <div id="explanation-3" class="answer-explanation hidden">
+                <strong>Answer:</strong> 3. One yard equals three feet, and the sketch makes this sound more complicated than it really is.
+            </div>
         </li>
         <br>
 
@@ -223,6 +245,9 @@
                 <button class="choice-btn" type="button" data-question="4" onclick="selectOption(this, 4)">Football and baseball</button>
                 <button class="choice-btn" type="button" data-question="4" onclick="selectOption(this, 4)">Track and swimming</button>
                 <button class="choice-btn" type="button" data-question="4" onclick="selectOption(this, 4)">Basketball and hockey</button>
+            </div>
+            <div id="explanation-4" class="answer-explanation hidden">
+                <strong>Answer:</strong> Track and swimming. The joke suggests that metric units are used mainly in some sports, even though many countries use them more widely.
             </div>
         </li>
         <br>
@@ -234,6 +259,9 @@
                 <button class="choice-btn" type="button" data-question="5" onclick="selectOption(this, 5)">Americans will remove the letter “u” from many words.</button>
                 <button class="choice-btn" type="button" data-question="5" onclick="selectOption(this, 5)">Americans will adopt all British spellings.</button>
             </div>
+            <div id="explanation-5" class="answer-explanation hidden">
+                <strong>Answer:</strong> Americans will remove the letter “u” from many words. This is a reference to the way American English developed its own spelling conventions after independence.
+            </div>
         </li>
     </ol>
 
@@ -241,64 +269,6 @@
         <button class="check-btn" type="button" onclick="checkAnswers()">Check answers</button>
     </div>
     <div id="result-summary" class="result-summary" aria-live="polite"></div>
-</div>
-
-<div id="answer-key-block" class="section answer-key hidden">
-    <h2>Answer Key and Cultural Notes</h2>
-
-    <h3>Vocabulary</h3>
-    <ul>
-        <li>A → 2 (Liberty)</li>
-        <li>B → 4 (Gallon)</li>
-        <li>C → 3 (Yard)</li>
-        <li>D → 1 (Fahrenheit)</li>
-    </ul>
-
-    <h3>Listening Questions</h3>
-
-    <p><strong>1. b) A ton</strong></p>
-    <p>
-        Washington jokes that 2,000 pounds will be called a ton, but that there
-        will be no special word for 1,000 pounds. The joke highlights some of the
-        peculiarities of American measurement systems. During and after the
-        American Revolution, the new nation gradually developed practices that
-        differed from those of other countries.
-    </p>
-
-    <p><strong>2. c) Soda, wine and alcohol</strong></p>
-    <p>
-        Washington humorously says that only certain drinks will be measured in
-        liters and milliliters, while milk and paint will use gallons, pints and
-        quarts. Today, the United States still uses a mixture of customary and
-        metric units, unlike most countries that use the metric system almost
-        exclusively.
-    </p>
-
-    <p><strong>3. a) 3</strong></p>
-    <p>
-        One yard equals three feet. The sketch humorously presents this as a
-        surprisingly complicated system. George Washington was commander of the
-        Continental Army during the War of Independence (1775–1783), which led
-        to the creation of the United States.
-    </p>
-
-    <p><strong>4. b) Track and swimming</strong></p>
-    <p>
-        Washington claims that meters will only be used in sports such as track
-        and swimming. This is part of the sketch's joke about Americans using
-        different systems depending on the context. International sporting events
-        such as the Olympic Games generally use metric measurements.
-    </p>
-
-    <p><strong>5. b) Americans will remove the letter “u” from many words.</strong></p>
-    <p>
-        Washington mentions words such as <em>color</em> and <em>armor</em>.
-        American English often omits the “u” found in British spellings such as
-        <em>colour</em> and <em>armour</em>. Following independence, American
-        English gradually developed its own spelling conventions, helped by
-        lexicographers such as Noah Webster, who wanted a distinctly American
-        variety of English.
-    </p>
 </div>
 
 <script>
@@ -344,11 +314,11 @@
         if (allCorrect) {
             resultText += '<p>Excellent! All answers are correct.</p>';
         } else {
-            resultText += '<p>Some answers need review. Check the answer key below.</p>';
+            resultText += '<p>Some answers need review. Check the answer key.</p>';
         }
 
         summary.innerHTML = resultText;
-        document.getElementById('answer-key-block').classList.remove('hidden');
+        document.querySelectorAll('.answer-explanation').forEach((el) => el.classList.remove('hidden'));
     }
 </script>
 
