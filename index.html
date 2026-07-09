@@ -1,35 +1,356 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" href="/favicon.ico" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
-    <meta
-      name="description"
-      content="Web site created using @vitejs/plugin-react"
-    />
-    <link rel="apple-touch-icon" href="/logo192.png" />
-    <!--
-      manifest.json provides metadata used when your web app is installed on a
-      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-    -->
-    <link rel="manifest" href="/manifest.json" />
-    <title>Task Dashboard</title>
-  </head>
-  <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
-    <div id="root"></div>
-    <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Washington's Dream</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        line-height: 1.6;
+        max-width: 1000px;
+        margin: 40px auto;
+        padding: 20px;
+        background-color: #f7f9fc;
+        color: #333;
+    }
 
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
+    h1, h2 {
+        color: #1f4e79;
+    }
 
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
-    -->
-  </body>
-  <script type="module" src="/src/index.jsx"></script>
+    .section {
+        background: white;
+        padding: 20px;
+        margin-bottom: 25px;
+        border-radius: 10px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+    }
+
+    th, td {
+        border: 1px solid #ccc;
+        padding: 10px;
+    }
+
+    th {
+        background-color: #ddebf7;
+    }
+
+    .answer-key {
+        background-color: #eef7ee;
+    }
+
+    .answer-key.hidden {
+        display: none;
+    }
+
+    .video-access {
+        background: white;
+        border: 1px solid #d6e3f0;
+        border-radius: 10px;
+        padding: 15px 20px;
+        margin-bottom: 20px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+
+    .video-access a {
+        color: #1f4e79;
+        font-weight: bold;
+        text-decoration: underline;
+    }
+
+    .qr-box img {
+        width: 120px;
+        height: 120px;
+        border: 1px solid #d6e3f0;
+        border-radius: 8px;
+        background: white;
+    }
+
+    .choice-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 8px;
+    }
+
+    .choice-btn {
+        background: #f2f7fb;
+        border: 1px solid #c8dceb;
+        border-radius: 8px;
+        padding: 8px 12px;
+        cursor: pointer;
+        font-size: 15px;
+        color: #1f4e79;
+        transition: all 0.2s ease;
+    }
+
+    .choice-btn:hover {
+        background: #e3f0fa;
+    }
+
+    .choice-btn.selected {
+        background: #1f4e79;
+        color: white;
+        border-color: #1f4e79;
+    }
+
+    .choice-btn.correct {
+        background: #2e7d32;
+        color: white;
+        border-color: #2e7d32;
+    }
+
+    .choice-btn.incorrect {
+        background: #c62828;
+        color: white;
+        border-color: #c62828;
+    }
+
+    .check-wrapper {
+        text-align: center;
+        margin: 20px 0 10px;
+    }
+
+    .check-btn {
+        background: #1f4e79;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 10px 20px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    .result-summary {
+        background: #f7f9fc;
+        border: 1px solid #d6e3f0;
+        border-radius: 8px;
+        padding: 12px 15px;
+        margin-top: 10px;
+    }
+</style>
+</head>
+<body>
+
+<div class="video-access">
+    <div>
+        <strong>Video:</strong>
+        <a href="https://www.youtube.com/watch?v=JYqfVE-fykk&pp=ygUSc25sIGZyZWVkb20gc2tldGNo" target="_blank" rel="noopener noreferrer">Watch the video on YouTube</a>
+    </div>
+    <div class="qr-box">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DJYqfVE-fykk%26pp%3DygUSc25sIGZyZWVkb20gc2tldGNo" alt="QR code for the video link">
+    </div>
+</div>
+
+<h1>Washington's Dream</h1>
+
+<div class="section">
+    <h2>Warm-up: Vocabulary Matching</h2>
+
+    <p>Watch the video once and match the words (A–D) with the correct definitions (1–4).</p>
+
+    <table>
+        <tr>
+            <th>Words</th>
+            <th>Definitions</th>
+        </tr>
+        <tr>
+            <td>
+                A. Liberty<br>
+                B. Gallon<br>
+                C. Yard<br>
+                D. Fahrenheit
+            </td>
+            <td>
+                1. A unit used to measure temperature in the United States.<br>
+                2. Freedom to act and make choices without unnecessary restrictions.<br>
+                3. A unit of length equal to three feet.<br>
+                4. A unit used for measuring liquids such as milk or paint.
+            </td>
+        </tr>
+    </table>
+</div>
+
+<div class="section">
+    <h2>Multiple-Choice Listening Questions</h2>
+
+    <ol>
+        <li>
+            What does Washington say 2,000 pounds will be called?
+            <div class="choice-list">
+                <button class="choice-btn" type="button" data-question="1" onclick="selectOption(this, 1)">A kilo</button>
+                <button class="choice-btn" type="button" data-question="1" onclick="selectOption(this, 1)">A ton</button>
+                <button class="choice-btn" type="button" data-question="1" onclick="selectOption(this, 1)">A quart</button>
+            </div>
+        </li>
+        <br>
+
+        <li>
+            Which liquids does Washington say will be measured in liters and milliliters?
+            <div class="choice-list">
+                <button class="choice-btn" type="button" data-question="2" onclick="selectOption(this, 2)">Milk, paint and water</button>
+                <button class="choice-btn" type="button" data-question="2" onclick="selectOption(this, 2)">Tea, coffee and juice</button>
+                <button class="choice-btn" type="button" data-question="2" onclick="selectOption(this, 2)">Soda, wine and alcohol</button>
+            </div>
+        </li>
+        <br>
+
+        <li>
+            How many feet are there in a yard according to Washington?
+            <div class="choice-list">
+                <button class="choice-btn" type="button" data-question="3" onclick="selectOption(this, 3)">3</button>
+                <button class="choice-btn" type="button" data-question="3" onclick="selectOption(this, 3)">10</button>
+                <button class="choice-btn" type="button" data-question="3" onclick="selectOption(this, 3)">12</button>
+            </div>
+        </li>
+        <br>
+
+        <li>
+            In which sports does Washington say Americans will use meters and kilometers?
+            <div class="choice-list">
+                <button class="choice-btn" type="button" data-question="4" onclick="selectOption(this, 4)">Football and baseball</button>
+                <button class="choice-btn" type="button" data-question="4" onclick="selectOption(this, 4)">Track and swimming</button>
+                <button class="choice-btn" type="button" data-question="4" onclick="selectOption(this, 4)">Basketball and hockey</button>
+            </div>
+        </li>
+        <br>
+
+        <li>
+            What does Washington say will happen to many British spellings?
+            <div class="choice-list">
+                <button class="choice-btn" type="button" data-question="5" onclick="selectOption(this, 5)">Americans will add more letters.</button>
+                <button class="choice-btn" type="button" data-question="5" onclick="selectOption(this, 5)">Americans will remove the letter “u” from many words.</button>
+                <button class="choice-btn" type="button" data-question="5" onclick="selectOption(this, 5)">Americans will adopt all British spellings.</button>
+            </div>
+        </li>
+    </ol>
+
+    <div class="check-wrapper">
+        <button class="check-btn" type="button" onclick="checkAnswers()">Check answers</button>
+    </div>
+    <div id="result-summary" class="result-summary" aria-live="polite"></div>
+</div>
+
+<div id="answer-key-block" class="section answer-key hidden">
+    <h2>Answer Key and Cultural Notes</h2>
+
+    <h3>Vocabulary</h3>
+    <ul>
+        <li>A → 2 (Liberty)</li>
+        <li>B → 4 (Gallon)</li>
+        <li>C → 3 (Yard)</li>
+        <li>D → 1 (Fahrenheit)</li>
+    </ul>
+
+    <h3>Listening Questions</h3>
+
+    <p><strong>1. b) A ton</strong></p>
+    <p>
+        Washington jokes that 2,000 pounds will be called a ton, but that there
+        will be no special word for 1,000 pounds. The joke highlights some of the
+        peculiarities of American measurement systems. During and after the
+        American Revolution, the new nation gradually developed practices that
+        differed from those of other countries.
+    </p>
+
+    <p><strong>2. c) Soda, wine and alcohol</strong></p>
+    <p>
+        Washington humorously says that only certain drinks will be measured in
+        liters and milliliters, while milk and paint will use gallons, pints and
+        quarts. Today, the United States still uses a mixture of customary and
+        metric units, unlike most countries that use the metric system almost
+        exclusively.
+    </p>
+
+    <p><strong>3. a) 3</strong></p>
+    <p>
+        One yard equals three feet. The sketch humorously presents this as a
+        surprisingly complicated system. George Washington was commander of the
+        Continental Army during the War of Independence (1775–1783), which led
+        to the creation of the United States.
+    </p>
+
+    <p><strong>4. b) Track and swimming</strong></p>
+    <p>
+        Washington claims that meters will only be used in sports such as track
+        and swimming. This is part of the sketch's joke about Americans using
+        different systems depending on the context. International sporting events
+        such as the Olympic Games generally use metric measurements.
+    </p>
+
+    <p><strong>5. b) Americans will remove the letter “u” from many words.</strong></p>
+    <p>
+        Washington mentions words such as <em>color</em> and <em>armor</em>.
+        American English often omits the “u” found in British spellings such as
+        <em>colour</em> and <em>armour</em>. Following independence, American
+        English gradually developed its own spelling conventions, helped by
+        lexicographers such as Noah Webster, who wanted a distinctly American
+        variety of English.
+    </p>
+</div>
+
+<script>
+    const correctAnswers = {
+        1: 'A ton',
+        2: 'Soda, wine and alcohol',
+        3: '3',
+        4: 'Track and swimming',
+        5: 'Americans will remove the letter “u” from many words.'
+    };
+
+    function selectOption(button, questionNumber) {
+        const buttons = document.querySelectorAll('.choice-btn[data-question="' + questionNumber + '"]');
+        buttons.forEach((btn) => btn.classList.remove('selected', 'correct', 'incorrect'));
+        button.classList.add('selected');
+    }
+
+    function checkAnswers() {
+        const summary = document.getElementById('result-summary');
+        let resultText = '<strong>Results:</strong><ul>';
+        let allCorrect = true;
+
+        for (let i = 1; i <= 5; i++) {
+            const selected = document.querySelector('.choice-btn[data-question="' + i + '"].selected');
+            const correctAnswer = correctAnswers[i];
+            const isCorrect = selected && selected.textContent.trim() === correctAnswer;
+
+            if (!isCorrect) {
+                allCorrect = false;
+            }
+
+            resultText += '<li>Question ' + i + ': ' + (isCorrect ? 'Correct' : 'Incorrect') + '</li>';
+
+            document.querySelectorAll('.choice-btn[data-question="' + i + '"]').forEach((btn) => {
+                btn.classList.remove('correct', 'incorrect');
+                if (btn === selected) {
+                    btn.classList.add(isCorrect ? 'correct' : 'incorrect');
+                }
+            });
+        }
+
+        resultText += '</ul>';
+        if (allCorrect) {
+            resultText += '<p>Excellent! All answers are correct.</p>';
+        } else {
+            resultText += '<p>Some answers need review. Check the answer key below.</p>';
+        }
+
+        summary.innerHTML = resultText;
+        document.getElementById('answer-key-block').classList.remove('hidden');
+    }
+</script>
+
+</body>
 </html>
